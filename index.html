@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Number Pair Match Launcher</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="page-header">
+      <h1>Number Pair Match</h1>
+      <p>Configure the game, then open the game window.</p>
+    </header>
+
+    <main class="container">
+      <section class="card">
+        <h2>Game Setup</h2>
+
+        <form id="setupForm">
+          <div class="form-row">
+            <label for="playerName">Player Name</label>
+            <input
+              type="text"
+              id="playerName"
+              name="playerName"
+              maxlength="20"
+              placeholder="Enter player name"
+            />
+          </div>
+
+          <div class="form-row">
+            <label for="boardSize">Board Size</label>
+            <select id="boardSize" name="boardSize">
+              <option value="4x4" selected>4 x 4</option>
+              <option value="4x5">4 x 5</option>
+              <option value="6x6">6 x 6</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <label for="difficulty">Difficulty</label>
+            <select id="difficulty" name="difficulty">
+              <option value="easy">Easy</option>
+              <option value="medium" selected>Medium</option>
+              <option value="hard">Hard</option>
+            </select>
+          </div>
+
+          <fieldset>
+            <legend>Pair Type</legend>
+
+            <label class="option-line">
+              <input type="radio" name="pairType" value="numberWord" checked />
+              Number and Word
+            </label>
+
+            <label class="option-line">
+              <input type="radio" name="pairType" value="sumAnswer" />
+              Sum and Answer
+            </label>
+
+            <label class="option-line">
+              <input type="radio" name="pairType" value="mixed" />
+              Mixed
+            </label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Options</legend>
+
+            <label class="option-line">
+              <input type="checkbox" id="showTimer" checked />
+              Show timer
+            </label>
+
+            <label class="option-line">
+              <input type="checkbox" id="enableHints" />
+              Enable hints
+            </label>
+
+            <label class="option-line">
+              <input type="checkbox" id="shuffleAnimation" checked />
+              Shuffle animation
+            </label>
+          </fieldset>
+
+          <div class="button-row">
+            <!-- Change 4: Single Start Game button replaces separate buttons -->
+            <button type="button" id="startGameBtn">Start Game</button>
+            <!-- Old: <button type="button" id="openGameBtn">Open Game Window</button> -->
+            <!-- Old: <button type="button" id="saveSettingsBtn">Save Settings</button> -->
+            <button type="button" id="loadSettingsBtn">Load Settings</button>
+            <button type="button" id="resetSettingsBtn">Reset Settings</button>
+            <button
+              type="button"
+              onclick="window.location.href = 'instructions.html'"
+            >
+              Instructions
+            </button>
+          </div>
+        </form>
+
+        <div class="preview-box">
+          <h3>Live Preview</h3>
+          <p id="previewText">No settings selected yet.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <p>Number Pair Match Launcher</p>
+    </footer>
+
+    <script src="Launcher.js"></script>
+  </body>
+</html>
